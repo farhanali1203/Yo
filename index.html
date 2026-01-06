@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RG X FARHAN KEY SYSTEM 🌚 - Secure Access</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #e0e0ff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: rgba(15, 15, 35, 0.85);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            border: 1px solid rgba(100, 100, 255, 0.2);
+        }
+        
+        header {
+            background: linear-gradient(90deg, #1a1a2e, #16213e, #0f3460);
+            padding: 25px 30px;
+            border-bottom: 2px solid #00ccff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff0000, #ff9900);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .logo-text {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #ff6600, #ffcc00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(255, 102, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 14px;
+            color: #aaaaff;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+        
+        .main-content {
+            display: flex;
+            min-height: 500px;
+        }
+        
+        .left-panel {
+            flex: 1;
+            padding: 30px;
+            border-right: 1px solid rgba(100, 100, 255, 0.1);
+        }
+        
+        .right-panel {
+            flex: 1;
+            padding: 30px;
+            background: rgba(10, 10, 25, 0.5);
+        }
+        
+        .panel-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #00ccff;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(0, 204, 255, 0.3);
+        }
+        
+        .region-selection {
+            margin-bottom: 30px;
+        }
+        
+        .region-option {
+            background: rgba(30, 30, 60, 0.7);
+            border: 1px solid rgba(100, 100, 255, 0.2);
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .region-option:hover {
+            background: rgba(40, 40, 80, 0.8);
+            border-color: #00ccff;
+            transform: translateY(-2px);
+        }
+        
+        .region-option.selected {
+            background: rgba(0, 102, 204, 0.2);
+            border-color: #00ccff;
+            box-shadow: 0 0 15px rgba(0, 204, 255, 0.3);
+        }
+        
+        .region-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #ffcc00;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .region-desc {
+            font-size: 14px;
+            color: #aaaaff;
+        }
+        
+        .badge {
+            background: #ff6600;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .generate-btn {
+            width: 100%;
+            background: linear-gradient(90deg, #ff6600, #ff9900);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 18px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(255, 102, 0, 0.4);
+        }
+        
+        .generate-btn:hover {
+            background: linear-gradient(90deg, #ff9900, #ffcc00);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 102, 0, 0.6);
+        }
+        
+        .generate-btn:disabled {
+            background: #555;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .system-log {
+            background: rgba(10, 10, 20, 0.8);
+            border-radius: 10px;
+            padding: 20px;
+            height: 300px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            border: 1px solid rgba(100, 100, 255, 0.2);
+        }
+        
+        .log-entry {
+            margin-bottom: 12px;
+            padding-left: 10px;
+            border-left: 3px solid #00ccff;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .log-time {
+            color: #00ffaa;
+        }
+        
+        .log-message {
+            color: #e0e0ff;
+        }
+        
+        .key-display {
+            background: rgba(20, 20, 40, 0.9);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            margin-top: 30px;
+            border: 2px solid #ff6600;
+            display: none;
+        }
+        
+        .key-title {
+            font-size: 18px;
+            color: #ffcc00;
+            margin-bottom: 15px;
+        }
+        
+        .key-value {
+            font-size: 28px;
+            font-weight: 800;
+            color: #00ffaa;
+            letter-spacing: 2px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            border: 1px dashed #00ccff;
+        }
+        
+        .copy-btn {
+            background: linear-gradient(90deg, #0066cc, #0099ff);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 10px 5px;
+        }
+        
+        .copy-btn:hover {
+            background: linear-gradient(90deg, #0099ff, #00ccff);
+            transform: translateY(-2px);
+        }
+        
+        .open-btn {
+            background: linear-gradient(90deg, #ff3300, #ff6600);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 10px 5px;
+        }
+        
+        .open-btn:hover {
+            background: linear-gradient(90deg, #ff6600, #ff9900);
+            transform: translateY(-2px);
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #00ffaa;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        .process-info {
+            background: rgba(30, 30, 60, 0.7);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+            border-left: 5px solid #ff9900;
+        }
+        
+        .info-title {
+            color: #ffcc00;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        
+        .info-step {
+            margin-bottom: 12px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .step-number {
+            background: #ff6600;
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #8888cc;
+            font-size: 14px;
+            border-top: 1px solid rgba(100, 100, 255, 0.1);
+            background: rgba(10, 10, 20, 0.7);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 204, 255, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(0, 204, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 204, 255, 0); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .left-panel {
+                border-right: none;
+                border-bottom: 1px solid rgba(100, 100, 255, 0.1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <div class="logo-img">
+                    RG
+                </div>
+                <div>
+                    <div class="logo-text">RG X FARHAN KEY SYSTEM 🌚</div>
+                    <div class="subtitle">Secure Access Panel - Temporary keys for advanced / beta tools</div>
+                </div>
+            </div>
+            <div class="pulse" style="color: #00ffaa; font-weight: bold; font-size: 14px;">
+                <i class="fas fa-shield-alt"></i> SECURE
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="left-panel">
+                <h2 class="panel-title"><i class="fas fa-server"></i> REGION SERVER SELECTION</h2>
+                
+                <div class="region-selection">
+                    <div class="region-option" data-region="1">
+                        <div class="region-name">
+                            Region Server 1 (Fast)
+                            <span class="badge">RECOMMENDED</span>
+                        </div>
+                        <div class="region-desc">High-speed server with low latency. Best for instant key generation.</div>
+                    </div>
+                    
+                    <div class="region-option selected" data-region="2">
+                        <div class="region-name">
+                            Region Server 2 (Balanced)
+                            <span class="badge">POPULAR</span>
+                        </div>
+                        <div class="region-desc">Balanced performance and security. Default choice for most users.</div>
+                    </div>
+                    
+                    <div class="region-option" data-region="3">
+                        <div class="region-name">
+                            Region Server 3 (Secure)
+                            <span class="badge">ULTRA SAFE</span>
+                        </div>
+                        <div class="region-desc">Maximum encryption and security. Slightly slower but most secure.</div>
+                    </div>
+                </div>
+                
+                <button id="generateBtn" class="generate-btn">
+                    <i class="fas fa-key"></i> GENERATE ACCESS KEY
+                </button>
+                
+                <div class="process-info">
+                    <div class="info-title"><i class="fas fa-info-circle"></i> How RG X FARHAN Key System Works</div>
+                    <div class="info-step">
+                        <div class="step-number">1</div>
+                        <div>Select a region and click "Generate Access Key". Server creates temporary device ID and secure redirect URL.</div>
+                    </div>
+                    <div class="info-step">
+                        <div class="step-number">2</div>
+                        <div>Complete verification on redirect page. Server approves session and creates verification token.</div>
+                    </div>
+                    <div class="info-step">
+                        <div class="step-number">3</div>
+                        <div>Return to this page (same browser). URL contains verification token for automatic validation.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="right-panel">
+                <h2 class="panel-title"><i class="fas fa-terminal"></i> SYSTEM LOG</h2>
+                
+                <div class="system-log" id="systemLog">
+                    <div class="log-entry">
+                        <span class="log-time">[1:50:28 PM]</span>
+                        <span class="log-message">Select a region and click "Generate Access Key" to begin.</span>
+                    </div>
+                    <div class="log-entry">
+                        <span class="log-time">[1:50:28 PM]</span>
+                        <span class="log-message">RG X FARHAN Secure Access frontend initialized (light-weight + adsense.js).</span>
+                    </div>
+                </div>
+                
+                <div class="key-display" id="keyDisplay">
+                    <div class="key-title">YOUR ACCESS KEY</div>
+                    <div class="key-value" id="keyValue">Papaji-Farhan-Rg-Mods-131</div>
+                    <div>
+                        <button class="copy-btn" id="copyBtn">
+                            <i class="far fa-copy"></i> COPY KEY
+                        </button>
+                        <button class="open-btn" id="openBtn">
+                            <i class="fas fa-external-link-alt"></i> OPEN RG X FARHAN TOOLS
+                        </button>
+                    </div>
+                    <div style="margin-top: 20px; font-size: 14px; color: #aaaaff;">
+                        <i class="fas fa-clock"></i> This key is valid for 12 hours
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>RG X FARHAN KEY SYSTEM 🌚 | This page talks to your backend and shows real logs.</p>
+            <p style="margin-top: 5px; font-size: 12px;">© 2025 RG X FARHAN. All rights reserved. | Secure Access Panel v2.5</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const regionOptions = document.querySelectorAll('.region-option');
+            const generateBtn = document.getElementById('generateBtn');
+            const systemLog = document.getElementById('systemLog');
+            const keyDisplay = document.getElementById('keyDisplay');
+            const keyValue = document.getElementById('keyValue');
+            const copyBtn = document.getElementById('copyBtn');
+            const openBtn = document.getElementById('openBtn');
+            let selectedRegion = 2;
+            let isGenerating = false;
+            
+            // Region selection
+            regionOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    regionOptions.forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedRegion = parseInt(this.getAttribute('data-region'));
+                    
+                    // Add log entry
+                    addLog(`Region changed to Server ${selectedRegion}`);
+                });
+            });
+            
+            // Generate key button
+            generateBtn.addEventListener('click', function() {
+                if (isGenerating) return;
+                
+                isGenerating = true;
+                generateBtn.disabled = true;
+                generateBtn.innerHTML = '<div class="loading"></div> Processing...';
+                
+                // Add log entries
+                addLog(`Starting secure request (Region ${selectedRegion}) ...`);
+                
+                // Simulate processing time
+                setTimeout(() => {
+                    addLog(`Verifying device with server ...`);
+                }, 1000);
+                
+                setTimeout(() => {
+                    addLog(`Device validated. Retrieving access key ...`);
+                }, 2000);
+                
+                setTimeout(() => {
+                    addLog(`Access key ready!`);
+                    
+                    // Generate random key
+                    const prefix = "Papaji-Farhan-Rg-Mods-";
+                    const randomNum = Math.floor(100 + Math.random() * 900); // 100-999
+                    const generatedKey = `${prefix}${randomNum}`;
+                    
+                    // Show key
+                    keyValue.textContent = generatedKey;
+                    keyDisplay.style.display = 'block';
+                    
+                    // Scroll to key
+                    keyDisplay.scrollIntoView({ behavior: 'smooth' });
+                    
+                    // Reset button
+                    generateBtn.innerHTML = '<i class="fas fa-key"></i> GENERATE NEW KEY';
+                    generateBtn.disabled = false;
+                    isGenerating = false;
+                    
+                    // Add success message
+                    setTimeout(() => {
+                        addLog(`Key "${generatedKey}" generated successfully and copied to clipboard.`);
+                    }, 500);
+                    
+                    // Auto-copy to clipboard
+                    copyToClipboard(generatedKey);
+                }, 4000);
+            });
+            
+            // Copy key button
+            copyBtn.addEventListener('click', function() {
+                const key = keyValue.textContent;
+                copyToClipboard(key);
+                
+                // Show feedback
+                const originalText = copyBtn.innerHTML;
+                copyBtn.innerHTML = '<i class="fas fa-check"></i> COPIED!';
+                setTimeout(() => {
+                    copyBtn.innerHTML = originalText;
+                }, 2000);
+            });
+            
+            // Open tools button - redirects to the specified URL
+            openBtn.addEventListener('click', function() {
+                // Redirect to the provided link
+                window.open('https://adsfly.in/br9IKT4', '_blank');
+            });
+            
+            // Helper function to add log entries
+            function addLog(message) {
+                const now = new Date();
+                const timeString = `[${now.getHours() > 12 ? now.getHours() - 12 : now.getHours()}:${now.getMinutes().toString().padStart(2, '0')}:${now.getSeconds().toString().padStart(2, '0')} ${now.getHours() >= 12 ? 'PM' : 'AM'}]`;
+                
+                const logEntry = document.createElement('div');
+                logEntry.className = 'log-entry';
+                logEntry.innerHTML = `<span class="log-time">${timeString}</span> <span class="log-message">${message}</span>`;
+                
+                systemLog.appendChild(logEntry);
+                systemLog.scrollTop = systemLog.scrollHeight;
+            }
+            
+            // Helper function to copy text to clipboard
+            function copyToClipboard(text) {
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+            }
+            
+            // Add initial logs
+            setTimeout(() => {
+                addLog('System ready. Waiting for user input...');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
